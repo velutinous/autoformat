@@ -1,0 +1,17 @@
+{
+  "name": "@velutinous/autoformat",
+  "version": "0.1.0",
+  "description": "Claude Code plugin that auto-formats each file right after Claude edits it.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Luca",
+  "homepage": "https://github.com/velutinous/autoformat",
+  "repository": { "type": "git", "url": "https://github.com/velutinous/autoformat.git" },
+  "bin": { "autoformat": "scripts/autoformat.mjs" },
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": ["claude-code", "plugin", "formatter", "prettier", "hooks"],
+  "files": ["lib", "scripts", "hooks", "commands", ".claude-plugin"]
+}
