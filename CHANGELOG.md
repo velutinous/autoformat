@@ -17,6 +17,8 @@
 
 - `--exit-zero` on the CLI: print the same report, error messages included, on stdout and always exit 0.
 
+- `test/wiring.test.js`: checks that each command is pre-approved for exactly the script it runs, passes `--exit-zero`, and points at a script that exists in the plugin.
+
 ### How this was checked
 
 Unit tests (including new CLI tests for `--exit-zero`), `claude plugin validate`, and an install through the shared marketplace with Claude Code 2.1.337. The slash-command fixes follow the Claude Code documentation for embedded commands; they have not yet been exercised in a live Claude session.
