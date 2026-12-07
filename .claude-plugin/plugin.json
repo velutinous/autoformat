@@ -1,8 +1,21 @@
 {
   "name": "autoformat",
   "description": "Auto-format each file right after Claude edits it, using the formatter your project already configures (Prettier, Ruff, Black, gofmt, rustfmt, or a custom command).",
-  "version": "0.1.0",
-  "author": { "name": "Luca" },
+  "version": "0.1.1",
+  "author": {
+    "name": "Luca"
+  },
   "homepage": "https://github.com/velutinous/autoformat",
-  "keywords": ["formatter", "prettier", "ruff", "gofmt", "hooks", "post-edit", "code-style"]
+  "keywords": [
+    "formatter",
+    "prettier",
+    "ruff",
+    "gofmt",
+    "hooks",
+    "post-edit",
+    "code-style"
+  ],
+  "network": {
+    "hosts": []
+  }
 }

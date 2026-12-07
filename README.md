@@ -11,9 +11,11 @@ Claude edits src/api.ts  →  prettier --write src/api.ts  →  "re-read it befo
 ## Install
 
 ```
-/plugin marketplace add velutinous/autoformat
+/plugin marketplace add velutinous/claude-plugins
 /plugin install autoformat@velutinous
 ```
+
+The first line adds [one marketplace](https://github.com/velutinous/claude-plugins) that holds all of my Claude Code plugins; you only need it once.
 
 That's it. The hook is active in every session once installed.
 
@@ -45,19 +47,21 @@ Drop a `.autoformat.json` anywhere in the tree to add or override a formatter. `
 
 A custom entry wins over the built-in for the same extension.
 
-## The `/format` command
+## The `/autoformat:format` command
 
 Run the same detection by hand on files you name, or on everything changed in the working tree:
 
 ```
-/format                 # files changed vs. git
-/format src/api.ts      # specific files
+/autoformat:format                 # files changed vs. git
+/autoformat:format src/api.ts      # specific files
 ```
 
-Or use the bundled CLI directly:
+A plugin's command carries the plugin's name as a prefix; typing `/format` finds it in the menu.
+
+Or run the same thing from a shell, with nothing to install:
 
 ```
-node scripts/autoformat.mjs src/api.ts db/schema.sql
+npx -y github:velutinous/autoformat src/api.ts db/schema.sql
 ```
 
 ## Safe by design

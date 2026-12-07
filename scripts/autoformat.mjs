@@ -12,6 +12,17 @@ import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { detectFormatter } from "../lib/detect.js";
 
+// --exit-zero: print the same report but always exit 0. The slash command
+// passes it, because Claude Code throws away the output of a command that
+// exits non-zero, and a report of problems is exactly what Claude should see.
+const EXIT_ZERO = process.argv.includes("--exit-zero");
+if (EXIT_ZERO) {
+  process.argv = process.argv.filter((arg) => arg !== "--exit-zero");
+  // Keep the whole report, error messages included, on stdout.
+  process.stderr.write = process.stdout.write.bind(process.stdout);
+}
+const exit = (code) => process.exit(EXIT_ZERO ? 0 : code);
+
 function usage() {
   process.stdout.write(
     [
@@ -20,6 +31,7 @@ function usage() {
       "Usage:",
       "  autoformat [file ...]   format the given files (default: git-changed files)",
       "  autoformat --help",
+      "  autoformat --exit-zero  report failures but always exit 0",
       "",
       "Formatters: Prettier, Ruff, Black, gofmt, rustfmt, or custom (.autoformat.json).",
       "A file is skipped when its project configures no formatter for that type.",
@@ -47,7 +59,7 @@ function gitChangedFiles() {
 const argv = process.argv.slice(2);
 if (argv.includes("-h") || argv.includes("--help")) {
   usage();
-  process.exit(0);
+  exit(0);
 }
 
 let files = argv.filter((a) => !a.startsWith("-"));
@@ -79,7 +91,8 @@ for (const file of files) {
     continue;
   }
   const before = hashFile(file);
-  const res = spawnSync(fmt.command, fmt.args, { cwd: fmt.cwd, stdio: "inherit" });
+  // With --exit-zero the formatter's stderr joins stdout, so its error is in the report.
+  const res = spawnSync(fmt.command, fmt.args, { cwd: fmt.cwd, stdio: ["inherit", "inherit", EXIT_ZERO ? 1 : "inherit"] });
   if (!res || res.error || res.status !== 0) {
     failed++;
     process.stdout.write(`fail  ${file} (${fmt.tool})\n`);
@@ -95,4 +108,4 @@ for (const file of files) {
 }
 
 process.stdout.write(`\n${formatted} formatted, ${skipped} skipped, ${failed} failed\n`);
-process.exit(failed ? 1 : 0);
+exit(failed ? 1 : 0);

@@ -1,6 +1,6 @@
 {
   "name": "@velutinous/autoformat",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Claude Code plugin that auto-formats each file right after Claude edits it.",
   "type": "module",
   "license": "MIT",
